@@ -2,6 +2,7 @@
 import cv2
 import numpy as np
 from PIL import Image
+from auto_canny import auto_canny 
 
 def image_to_contours(image_path, blur_ksize=3, canny_thresh1=50, canny_thresh2=150, min_points=10):
     image = Image.open(image_path).convert("RGB")
@@ -13,8 +14,9 @@ def image_to_contours(image_path, blur_ksize=3, canny_thresh1=50, canny_thresh2=
     blurred = cv2.GaussianBlur(gray, (blur_ksize, blur_ksize), 0)
 
     # Canny edge detection
-    edges = cv2.Canny(blurred, canny_thresh1, canny_thresh2)
-
+    #edges = cv2.Canny(blurred, canny_thresh1, canny_thresh2)
+    edges = auto_canny(blurred)
+    
     # Find contours
     cnts, _ = cv2.findContours(edges, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
 
